@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13-Maktab Axborot Markazi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+            flex-direction: column;
+        }
+        .container {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #0056b3;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .start-button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 7px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .start-button:hover {
+            background-color: #218838;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>13-Maktab O'quvchilar Statistikasi Portali</h1>
+        <p>Hurmatli o'quvchi, ushbu portal 13-maktabning barcha sinflari bo'yicha eng faol va iqtidorli o'quvchilar haqidagi ma'lumotlarni jamlaydi. O'z natijalaringizni bilish uchun tizimga kirishni boshlang.</p>
+        <button class="start-button" onclick="startTroll()">Tizimga Kirish</button>
+    </div>
+    <footer>
+        &copy; 2024 13-Maktab Ma'muriyati. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <script>
+        const trollMessages = [
+            "DIQQAT! Mansurov Aymid, 8-G sinf o'quvchisi Sputnik hududidan, aniqlandi! 😂",
+            "Muzqaymoq retsepti topildi! Oh, bu sizniki emasmi? Kulguli!",
+            "TIZIMGA RUHSATSIZ KIRISHGA URINISH! (Ha, aynan siz!)",
+            "Xatolik: Hazil detektori ishga tushdi. Kulgidan ichak chavoqlaringizni ushlab oling!",
+            "Foydalanuvchi: 'Mansurov Aymid' ro'yxatdan o'tdi. Tabriklaymiz, siz troll qilindingiz!",
+            "Juda muhim xabar: Bu faqat hazil. Lekin biz sizni topdik! 😉"
+        ];
+
+        let popupCount = 0;
+        const maxPopups = 1000000; // Nechta pop-up chiqishi
+
+        function showTrollPopup() {
+            if (popupCount < maxPopups) {
+                const message = trollMessages[Math.floor(Math.random() * trollMessages.length)];
+                alert(message);
+                popupCount++;
+                // Keyingi pop-upni birozdan keyin chiqarish (agar kerak bo'lsa)
+                // setTimeout(showTrollPopup, 500); // Har 0.5 soniyada yangi pop-up
+            } else {
+                 alert("Barchasi shu! Umid qilamizki, kulgidan yiqildingiz! :)");
+                 // Saytni boshqa sahifaga yo'naltirish ham mumkin
+                 // window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Rickroll linki
+            }
+        }
+
+        function startTroll() {
+            alert("Ma'lumotlar qayta ishlanmoqda... (Bu biroz vaqt olishi mumkin)");
+            // Qisqa kutishdan so'ng pop-uplarni boshlash
+            setTimeout(() => {
+                popupCount = 0; // Hisoblagichni qayta o'rnatish
+                for (let i = 0; i < maxPopups; i++) {
+                     // Har bir pop-upni alohida va biroz kechikish bilan chiqarish
+                    setTimeout(showTrollPopup, i * 300); // Har 300ms (0.3 soniya) da yangi pop-up
+                }
+            }, 2000); // "Tizimga Kirish" tugmasi bosilgandan 2 soniya keyin boshlash
+        }
+    </script>
+</body>
+</html>
